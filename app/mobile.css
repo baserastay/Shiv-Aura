@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Mobile & touch polish — applies across the public website.
+   (Many components use inline styles, hence the !important overrides.)
+   ========================================================================== */
+
+/* Carousel dots (videos, reviews, photos): keep the small dot, give it a 28px+ tap area */
+button[aria-label^="Go to reel"], button[aria-label^="Go to review"], button[aria-label^="Go to photo"] {
+  padding: 10px !important;
+  box-sizing: content-box !important;
+  background-clip: content-box !important;
+}
+
+/* carousel arrows never shrink below a 44px touch target */
+button[aria-label="Previous reel"], button[aria-label="Next reel"],
+button[aria-label^="Previous"], button[aria-label^="Next"] { flex-shrink: 0 !important; min-width: 44px !important; min-height: 44px !important; }
+
+/* smooth anchor scrolling, no accidental sideways scroll */
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+img, video, iframe { max-width: 100%; }
+
+@media (max-width: 768px) {
+  /* readable minimum text size */
+  .review-source { font-size: 12px !important; }
+
+  /* property card button: proper touch height */
+  .pg-cta { min-height: 44px !important; font-size: 0.95rem !important; border-radius: 10px !important; }
+
+  /* footer links: comfortable 44px rows */
+  .ft-link { display: inline-flex !important; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; }
+  /* room for the floating Instagram / WhatsApp buttons (44px + 12px offset) so they never cover the copyright line */
+  footer { padding-bottom: 68px; }
+
+  /* contact page: the full form below is used on phones (no second mini-form in the hero) */
+  .contact-hero-form-container { display: none !important; }
+  .contact-hero-section { min-height: auto !important; }
+  .contact-hero-container a[href="/Gallery"] { min-height: 38px !important; height: 38px !important; display: inline-flex !important; align-items: center; padding: 0 18px !important; font-size: 0.9rem !important; margin-bottom: 28px !important; }
+  .contact-hero-container { padding-bottom: 48px !important; }
+
+  /* contact "Why FunStay" cards: compact 2-column grid */
+  .why-booking-section [style*="minmax(250px"] { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+  .why-booking-section [style*="minmax(250px"] > * { padding: 18px 14px !important; min-height: 0 !important; height: auto !important; }
+  .why-booking-section [style*="minmax(250px"] h3 { font-size: 0.95rem !important; line-height: 1.3 !important; }
+  .why-booking-section [style*="minmax(250px"] p { font-size: 0.8rem !important; }
+}
+
+/* ==== Mobile menu & sticky action bar ==== */
+/* --- from MobileMenu.tsx --- */
+.mm-root{position:fixed;inset:0;z-index:10000;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+        .mm-backdrop{position:absolute;inset:0;background:rgba(10,15,12,.55);animation:mmFade .2s ease}
+        .mm-panel{position:absolute;top:10px;left:10px;right:10px;background:#fff;border-radius:18px;padding:8px 8px 14px;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:mmDrop .22s ease;max-height:calc(100dvh - 20px);overflow:auto}
+        .mm-head{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;font-weight:700;color:#1f3d2b;font-size:15px}
+        .mm-close{width:44px;height:44px;border:none;border-radius:12px;background:#f3efe7;font-size:16px;cursor:pointer;color:#333}
+        .mm-panel ul{list-style:none;margin:4px 0 10px;padding:0}
+        .mm-link{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border-radius:12px;color:#1f1f1f;text-decoration:none;font-size:16px;font-weight:500}
+        .mm-link:active,.mm-link:hover{background:#f5f1eb}
+        .mm-link.on{background:#eef3ec;color:#1f3d2b;font-weight:700}
+        .mm-arrow{margin-left:auto;color:#a39a8a;font-size:20px}
+        .mm-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 6px}
+        .mm-btn{display:flex;align-items:center;justify-content:center;gap:6px;height:50px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px}
+        .mm-btn.call{background:#1f3d2b;color:#fff}
+        .mm-btn.wa{background:#25d366;color:#fff}
+        .mm-phone{text-align:center;color:#7a6d5a;font-size:13px;margin:10px 0 0}
+        @keyframes mmFade{from{opacity:0}to{opacity:1}}
+        @keyframes mmDrop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+
+/* ---- Phone fixes (added with the redesign) ---- */
+@media (max-width: 768px) {
+  /* iPhones zoom the page in when a form field's text is under 16px */
+  input, select, textarea { font-size: 16px !important; }
+}
+/* the little photo dots: a bigger invisible tap area around each one */
+.sh-dots button, .hm-dots button { position: relative; }
+.sh-dots button::after, .hm-dots button::after { content: ""; position: absolute; inset: -14px -5px; }
+
+/* ===== Phone check (Dec 2026): bigger tap areas and readable small labels ===== */
+@media (max-width: 768px) {
+  /* slider dots: the dot stays small, the area you can tap around it is 44px */
+  button[aria-label^="Go to reel"], button[aria-label^="Go to photo"], button[aria-label^="Go to review"] { position: relative; }
+  button[aria-label^="Go to reel"]::after, button[aria-label^="Go to photo"]::after, button[aria-label^="Go to review"]::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%);
+  }
+  /* availability calendar on room pages: taller days and bigger month arrows */
+  .avail-map-row button { min-height: 40px !important; }
+  button[aria-label="Show earlier months"], button[aria-label="Show later months"] { min-width: 44px !important; min-height: 44px !important; }
+  /* small labels */
+  .hm-facts li small, .hm-price small, .cp-q small, [class^="cp-"] small { font-size: .8rem !important; }
+}
+
+/* ===== Phone polish (11 Dec 2026) ===== */
+@media (max-width: 760px) {
+  /* rooms: fade up instead of sliding in from the side, so the photo never sits off-screen */
+  .hm-media, .hm-flip .hm-media, .hm-text { transform: translateY(24px) !important; }
+  .hm-in .hm-media, .hm-in .hm-text { transform: none !important; }
+  /* room photo: smaller "View all photos" pill and room number so they don't crowd the photo */
+  .hm-all { top: 12px !important; right: 12px !important; font-size: .78rem !important; padding: .42rem .75rem !important; }
+  .hm-num { font-size: 2.4rem !important; top: 12px !important; left: 14px !important; }
+  /* room price row: button fills the remaining width */
+  .hm-foot { gap: 12px; }
+  .hm-foot button { flex: 1; justify-content: center; min-height: 48px; }
+  /* reviews: arrows sit inside the screen edge, not on top of the card border */
+  .carousel-arrow-prev { left: 2px !important; }
+  .carousel-arrow-next { right: 2px !important; }
+  .carousel-arrow { width: 40px !important; height: 40px !important; }
+  /* full-screen room gallery: room for the phone's notch / home bar */
+  .hm-lb-top { padding-top: max(14px, env(safe-area-inset-top)) !important; }
+  .hm-lb-thumbs { padding-bottom: max(18px, env(safe-area-inset-bottom)) !important; }
+  /* restaurant menu: full-height sheet with the home bar kept clear */
+  .rs-menu-foot { padding-bottom: max(.9rem, env(safe-area-inset-bottom)) !important; }
+  /* long words / emails never push the page sideways */
+  h1, h2, h3, p, a, li { overflow-wrap: anywhere; }
+}

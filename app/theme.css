@@ -1,0 +1,160 @@
+/* ===== One look for the whole website =====
+   deep forest green + near-black for dark areas (header, hero, footer),
+   warm gold for buttons and highlights, warm ivory for page backgrounds, white cards. */
+:root {
+  --sa-ink: #141a16;        /* darkest: footer, text on gold */
+  --sa-forest: #1f3a2c;     /* headings, dark panels */
+  --sa-forest-2: #2c5440;   /* hover of dark buttons */
+  --sa-gold: #c9a46e;       /* buttons, accents */
+  --sa-gold-dark: #a9824c;  /* gold hover / gold text on light */
+  --sa-gold-light: #e2c79d; /* gold on dark backgrounds */
+  --sa-ivory: #f7f3ec;      /* page background */
+  --sa-sand: #efe7da;       /* alternate section background */
+  --sa-line: #e6dccb;       /* borders */
+  --sa-text: #2b2620;       /* body text */
+  --sa-muted: #6b6153;      /* secondary text */
+}
+html, body { background: var(--sa-ivory); color: var(--sa-text); }
+::selection { background: var(--sa-gold-light); color: var(--sa-ink); }
+
+/* Section heading used on every page: small gold label + big green title */
+.sa-head { text-align: center; max-width: 760px; margin: 0 auto clamp(1.8rem, 4vw, 2.8rem); padding: 0 1rem; }
+.sa-eyebrow { display: block; margin: 0 0 .6rem; color: var(--sa-gold-dark); font: 700 .8rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .26em; text-transform: uppercase; }
+.sa-title { margin: 0; color: var(--sa-forest); font: 800 clamp(2rem, 4vw, 2.9rem)/1.1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-transform: none; letter-spacing: -.01em; }
+.sa-title em { font-style: normal; color: var(--sa-gold-dark); }
+.sa-head::after { content: ""; display: block; width: 64px; height: 3px; border-radius: 3px; background: var(--sa-gold); margin: 1rem auto 0; }
+
+/* Older sections brought onto the same look */
+.trusted-title { color: var(--sa-forest) !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important; font-weight: 800 !important; letter-spacing: -.01em !important; }
+
+/* Every main gold button looks like the header's "Book Now": gold gradient, dark text */
+.sh-btn, .hm-foot button, .gh-btn, .cp-btn {
+  background: linear-gradient(135deg, #d9bb8c, #b8935f) !important;
+  color: var(--sa-ink) !important;
+  box-shadow: 0 8px 22px -10px rgba(185, 147, 95, .85) !important;
+}
+.sh-btn:hover, .hm-foot button:hover, .gh-btn:hover, .cp-btn:hover {
+  background: linear-gradient(135deg, #24463a, #1f3a2c) !important;
+  color: #fff !important;
+}
+
+/* Guest reviews heading in the same style as the other section headings */
+.reviews-title {
+  background: none !important; -webkit-text-fill-color: var(--sa-forest) !important; color: var(--sa-forest) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important; letter-spacing: -.01em !important; text-transform: none !important;
+}
+.reviews-divider { width: 64px !important; height: 3px !important; border-radius: 3px; background: var(--sa-gold) !important; margin: 0 auto 1.5rem !important; }
+.sa-head h2.sa-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important; text-transform: none !important; font-size: clamp(2rem, 4vw, 2.9rem) !important; font-weight: 800 !important; color: var(--sa-forest) !important; letter-spacing: -.01em !important; }
+
+/* ===== Type: serif headings, plain sans text. Flatter, quieter details. ===== */
+:root { --sa-serif-f: var(--sa-serif), "Cormorant Garamond", Georgia, serif; --sa-sans-f: var(--sa-sans), "DM Sans", -apple-system, "Segoe UI", Arial, sans-serif; }
+body, body button, body input, body select, body textarea,
+.fh, .ft, .sh, .hm, .gh, .cp-page, .pd-page, [class^="cp-"], [class^="gh-"] { font-family: var(--sa-sans-f) !important; }
+
+h1, h2, h3, .sa-title, .sa-head h2.sa-title, .sh-text h1, .hm .hm-row .hm-text h3, .pd-banner h1, .pd-page .property-layout h2, .pd-page #enquiry h3,
+.reviews-title, .trusted-title, .ft-brand h2, .hm-price, .hm-num {
+  font-family: var(--sa-serif-f) !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important;
+}
+/* the Hindi line stays in a font that has Devanagari */
+.sh-l3 { font-family: var(--sa-sans-f) !important; font-weight: 500 !important; font-size: clamp(1.5rem, 2.6vw, 2.3rem) !important; }
+.sh-l1, .sh-l2 { font-size: clamp(2.6rem, 5vw, 4.6rem) !important; line-height: 1.02 !important; }
+.sh-l2 { font-style: italic; }
+.sa-title, .sa-head h2.sa-title { font-size: clamp(2.4rem, 5vw, 3.6rem) !important; }
+.hm .hm-row .hm-text h3 { font-size: clamp(2.2rem, 3.8vw, 3.1rem) !important; }
+.pd-banner h1 { font-size: clamp(2.4rem, 5.4vw, 3.8rem) !important; }
+.pd-banner h1::before { font-family: var(--sa-sans-f); }
+.hm-price { font-size: 1.7rem !important; }
+.hm-num { font-weight: 500 !important; font-style: italic; }
+
+/* small labels: less shouting */
+.sa-eyebrow, .hm-tag, .gh-eyebrow, .cp-eyebrow, .ft-col h3 { letter-spacing: .14em !important; font-weight: 500 !important; font-size: .78rem !important; }
+.sa-head::after, .hm-line, .reviews-divider, .pd-page .property-layout h2::after { height: 1px !important; }
+
+/* buttons: solid colour, small corners, no glow */
+.sh-btn, .hm-foot button, .gh-btn, .cp-btn, .ft-cta, .fh nav a.fh-book, .pd-page #enquiry button[type=submit] {
+  background: var(--sa-gold) !important; color: var(--sa-ink) !important; box-shadow: none !important; border-radius: 3px !important;
+  font-weight: 500 !important; letter-spacing: .04em;
+}
+.sh-btn:hover, .hm-foot button:hover, .gh-btn:hover, .cp-btn:hover, .ft-cta:hover, .fh nav a.fh-book:hover, .pd-page #enquiry button[type=submit]:hover {
+  background: var(--sa-forest) !important; color: #fff !important; transform: none !important; filter: none !important;
+}
+.fh, .fh nav { border-radius: 6px !important; }
+.hm-media, .pd-banner, .pd-page .image-gallery-container, .pd-page .mobile-gallery { border-radius: 4px !important; }
+.pd-page .property-layout > div:first-child > div, .pd-page #enquiry, .pd-page .avail-map-row > div { border-radius: 4px !important; box-shadow: none !important; }
+.hm-facts li { border-radius: 3px !important; }
+.hm-facts li small { color: var(--sa-muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; margin-right: .35rem; }
+.hm-amen li { padding-left: .9rem; position: relative; }
+.hm-amen li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 1px; background: var(--sa-gold-dark); }
+.pd-banner [data-room-fact], .pd-banner h1 ~ div > div, .pd-banner [data-room-price], .pd-banner .pd-back { border-radius: 3px !important; backdrop-filter: none !important; }
+.sh-text li { font-weight: 400 !important; }
+.ft .ft-col h3 { font-family: var(--sa-sans-f) !important; text-transform: uppercase !important; font-weight: 700 !important; letter-spacing: .16em !important; color: #8a6a3d !important; font-size: .76rem !important; }
+
+/* ===== Header: see-through over the top photo, gold once the page is scrolled ===== */
+.fh { background: transparent !important; border-color: transparent !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.fh nav a { color: #fff !important; text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+.fh nav a.fh-on { color: #e2c79d !important; }
+.fh nav a:not(.fh-book)::after { background: #e2c79d !important; }
+.fh nav a.fh-book { text-shadow: none; }
+.fh .fh-brand img { filter: drop-shadow(0 2px 10px rgba(0,0,0,.4)); }
+.fh .fh-menu i { background: #fff !important; box-shadow: 0 1px 6px rgba(0,0,0,.4); }
+
+.fh.fh-solid, .fh.fh-open { background: linear-gradient(135deg, #d9ba88, #c7a36b) !important; border-color: rgba(120, 88, 40, .35) !important; box-shadow: 0 10px 28px -12px rgba(60, 44, 20, .45) !important; }
+.fh.fh-solid .fh-brand img, .fh.fh-open .fh-brand img { filter: brightness(0); opacity: .85; }
+.fh.fh-solid nav a, .fh.fh-open nav a { color: #1f2a22 !important; text-shadow: none; }
+.fh.fh-solid nav a.fh-on, .fh.fh-open nav a.fh-on { color: #141a16 !important; font-weight: 700 !important; }
+.fh.fh-solid nav a:not(.fh-book)::after { background: #1f3a2c !important; }
+.fh.fh-solid nav a.fh-book, .fh.fh-open nav a.fh-book { background: #1f3a2c !important; color: #fff !important; }
+.fh.fh-solid nav a.fh-book:hover { background: #141a16 !important; color: #e2c79d !important; }
+.fh.fh-solid .fh-menu i, .fh.fh-open .fh-menu i { background: #1f2a22 !important; box-shadow: none; }
+@media (max-width: 860px) {
+  .fh nav { background: #f7f3ec !important; border-color: #e0d3bd !important; }
+  .fh nav a.fh-on { background: rgba(201, 164, 110, .2) !important; }
+}
+
+/* Header links as outlined pills (thin rounded border around each word) */
+@media (min-width: 861px) {
+  .fh nav { gap: .8rem !important; }
+  .fh nav a, .fh nav a.fh-book {
+    padding: .55rem 1.5rem !important; border: 1.5px solid rgba(255,255,255,.85) !important; border-radius: 999px !important;
+    background: transparent !important; color: #fff !important; letter-spacing: .05em; font-weight: 500 !important;
+    transition: background .2s, color .2s, border-color .2s !important;
+  }
+  .fh nav a::after { display: none !important; }
+  .fh nav a:hover, .fh nav a.fh-on { background: rgba(255,255,255,.18) !important; color: #fff !important; }
+  .fh nav a.fh-book { background: #fff !important; color: #1f2a22 !important; text-shadow: none; }
+  .fh nav a.fh-book:hover { background: #e2c79d !important; border-color: #e2c79d !important; color: #141a16 !important; }
+
+  /* after scrolling (gold header): dark outlines */
+  .fh.fh-solid nav a, .fh.fh-solid nav a.fh-book { border-color: rgba(20,26,22,.75) !important; color: #1f2a22 !important; background: transparent !important; }
+  .fh.fh-solid nav a:hover, .fh.fh-solid nav a.fh-on { background: rgba(20,26,22,.1) !important; color: #141a16 !important; }
+  .fh.fh-solid nav a.fh-book { background: #1f3a2c !important; border-color: #1f3a2c !important; color: #fff !important; }
+  .fh.fh-solid nav a.fh-book:hover { background: #141a16 !important; border-color: #141a16 !important; color: #e2c79d !important; }
+}
+@media (min-width:861px){.fh:not(.fh-solid):not(.fh-open) nav a:not(.fh-book):not(.fh-on):not(:hover){background:rgba(0,0,0,.18)!important;backdrop-filter:blur(4px)}}
+
+/* ===== One header look everywhere and at every scroll position: dark see-through glass, white pills ===== */
+.fh, .fh.fh-solid, .fh.fh-open {
+  background: rgba(16, 22, 18, .42) !important; border: 1px solid rgba(255,255,255,.14) !important;
+  box-shadow: 0 10px 30px -14px rgba(0,0,0,.45) !important;
+  backdrop-filter: blur(14px) saturate(1.3) !important; -webkit-backdrop-filter: blur(14px) saturate(1.3) !important;
+}
+.fh.fh-solid .fh-brand img, .fh.fh-open .fh-brand img { filter: drop-shadow(0 2px 10px rgba(0,0,0,.4)) !important; opacity: 1 !important; }
+.fh.fh-solid .fh-menu i, .fh.fh-open .fh-menu i { background: #fff !important; }
+@media (min-width: 861px) {
+  .fh.fh-solid nav a, .fh.fh-solid nav a.fh-book { border-color: rgba(255,255,255,.85) !important; color: #fff !important; background: transparent !important; }
+  .fh.fh-solid nav a:not(.fh-book):not(.fh-on):not(:hover) { background: rgba(0,0,0,.18) !important; }
+  .fh.fh-solid nav a:hover, .fh.fh-solid nav a.fh-on { background: rgba(255,255,255,.18) !important; color: #fff !important; }
+  .fh.fh-solid nav a.fh-book { background: #fff !important; border-color: #fff !important; color: #1f2a22 !important; }
+  .fh.fh-solid nav a.fh-book:hover { background: #e2c79d !important; border-color: #e2c79d !important; color: #141a16 !important; }
+}
+.fh, .fh.fh-solid, .fh.fh-open { background: rgba(18, 28, 22, .68) !important; }
+@media (max-width: 480px) {
+  .cp-side h3 { font-size: 1.45rem !important; }
+  .sa-title, .sa-head h2.sa-title { font-size: 2.3rem !important; }
+  .hm .hm-row .hm-text h3 { font-size: 2.1rem !important; }
+  .sh-l1, .sh-l2 { font-size: 2.7rem !important; }
+  .sh-l3 { font-size: 1.55rem !important; }
+  .pd-banner h1 { font-size: 2.3rem !important; }
+}
+@media (max-width:480px){ .reviews-title{font-size:2.1rem!important} .pd-page #enquiry h3{font-size:1.75rem!important} }
+@media (max-width:480px){ section h2.reviews-title[class][class]{font-size:2.1rem!important} }

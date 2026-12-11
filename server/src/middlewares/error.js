@@ -1,0 +1,33 @@
+import fs from 'node:fs'
+import mongoose from 'mongoose'
+import multer from 'multer'
+import { ApiError } from '../utils/ApiError.js'
+import { env } from '../config/env.js'
+
+export const notFound = (req, _res, next) => next(ApiError.notFound(`Route not found: ${req.method} ${req.originalUrl}`))
+
+// Central error handler: converts known errors to clean JSON, never leaks stack traces in production.
+// eslint-disable-next-line no-unused-vars
+export function errorHandler(err, req, res, _next) {
+  // A failed upload must not leave half the files on disk
+  for (const f of req.files ?? []) if (f?.path) fs.unlink(f.path, () => {}) // (an interrupted file has no path yet)
+  let e = err
+  if (err instanceof mongoose.Error.ValidationError) e = ApiError.badRequest(Object.values(err.errors)[0]?.message || 'Invalid data')
+  else if (err instanceof mongoose.Error.CastError) e = ApiError.badRequest(`Invalid ${err.path}`)
+  else if (err?.code === 11000) e = ApiError.conflict(`${Object.keys(err.keyValue || { value: 1 })[0]} already exists`)
+  else if (err instanceof multer.MulterError) e = ApiError.badRequest(err.code === 'LIMIT_FILE_SIZE' ? `File too large (max ${env.MAX_UPLOAD_MB} MB)` : err.message)
+  else if (err?.type === 'entity.parse.failed') e = ApiError.badRequest('Invalid JSON body')
+  else if (err instanceof URIError) e = ApiError.badRequest('Malformed URL') // e.g. /properties/%E0%A4%A
+  else if (err?.type === 'entity.too.large') e = new ApiError(413, 'Request body too large')
+  else if (!(err instanceof ApiError) && err?.expose === true && err.status >= 400 && err.status < 500) e = new ApiError(err.status, 'Invalid request') // other body-parser complaints (charset, encoding…)
+  else if (!(err instanceof ApiError)) {
+    console.error(`[${req.method} ${req.originalUrl}]`, err)
+    e = new ApiError(500, 'Something went wrong. Please try again.')
+  }
+  res.status(e.status).json({
+    success: false,
+    error: e.message,
+    ...(e.details && { details: e.details }),
+    ...(!env.isProd && e.status === 500 && { debug: String(err?.message || err) }),
+  })
+}
